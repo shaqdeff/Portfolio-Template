@@ -1,152 +1,269 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
-import { styles } from '../styles';
-import { SectionWrapper } from '../hoc';
-import { slideIn } from '../utils/motion';
-import { send, sendHover } from '../assets';
+import {
+  AlertCircle,
+  ArrowUp,
+  ArrowUpRight,
+  CheckCircle2,
+  Download,
+  Github,
+  Globe,
+  Linkedin,
+  Mail,
+  Send,
+} from 'lucide-react';
+import { profile } from '../data/portfolioData';
 
 const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState({ type: 'idle', message: '' });
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-
-    setForm({ ...form, [name]: value });
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (status.type !== 'idle') {
+      setStatus({ type: 'idle', message: '' });
+    }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
+  const handleSubmit = (event) => {
+    event.preventDefault();
 
-    // sign up on emailjs.com (select the gmail service and connect your account).
-    //click on create a new template then click on save.
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setStatus({
+        type: 'error',
+        message: 'Please fill in your name, email address, and message.',
+      });
+      return;
+    }
+
+    setLoading(true);
+    setStatus({ type: 'idle', message: '' });
+
     emailjs
       .send(
-        'service_bwor7fw', // paste your ServiceID here (you'll get one when your service is created).
-        'template_1', // paste your TemplateID here (you'll find it under email templates).
+        profile.emailJs.serviceId,
+        profile.emailJs.templateId,
         {
-          from_name: form.name,
-          to_name: 'Kenny Chan', // put your name here.
-          from_email: form.email,
-          to_email: 'kennychan1225@gmail.com', //put your email here.
-          message: form.message,
+          from_name: form.name.trim(),
+          to_name: profile.name,
+          from_email: form.email.trim(),
+          to_email: profile.email,
+          message: form.message.trim(),
         },
-        'Vd6_ceZ8GIIIIxf5i' //paste your Public Key here. You'll get it in your profile section.
+        profile.emailJs.publicKey
       )
       .then(
         () => {
           setLoading(false);
-          alert('Thank you. I will get back to you as soon as possible.');
-
-          setForm({
-            name: '',
-            email: '',
-            message: '',
+          setStatus({
+            type: 'success',
+            message:
+              'Message sent successfully. Thank you — I will get back to you soon.',
           });
+          setForm({ name: '', email: '', message: '' });
         },
         (error) => {
+          console.error(error);
           setLoading(false);
-          console.log(error);
-          alert('Something went wrong. Please try again.');
+          setStatus({
+            type: 'error',
+            message:
+              'Could not send via EmailJS right now. You can email me directly at kennychan1225@gmail.com.',
+          });
         }
       );
   };
 
+  const directLinks = [
+    {
+      label: 'Email',
+      value: profile.email,
+      href: `mailto:${profile.email}`,
+      icon: Mail,
+      external: false,
+    },
+    {
+      label: 'LinkedIn',
+      value: 'linkedin.com/in/kennychanph',
+      href: profile.linkedin,
+      icon: Linkedin,
+      external: true,
+    },
+    {
+      label: 'GitHub',
+      value: 'github.com/ph-kenny-chan',
+      href: profile.github,
+      icon: Github,
+      external: true,
+    },
+    {
+      label: 'Portfolio Domain',
+      value: 'kennyphchan.me',
+      href: profile.website,
+      icon: Globe,
+      external: true,
+    },
+    {
+      label: 'Resume',
+      value: 'Download CV_Kenny_Chan.pdf',
+      href: profile.cvUrl,
+      icon: Download,
+      external: true,
+    },
+  ];
+
   return (
-    <div
-      className="flex-row flex-col-reverse 
-      flex gap-10 overflow-hidden">
-      <motion.div
-        variants={slideIn('left', 'tween', 0.2, 1)}
-        className="flex-[0.75] bg-jet p-8 rounded-2xl">
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadTextLight}>Contact.</h3>
+    <>
+      <section id="contact" className="section surface-dark">
+        <div className="container contact__grid">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="eyebrow">06 / Contact</span>
+            <h2 className="section-heading">Let’s build something resilient.</h2>
+            <p className="section-intro" style={{ marginTop: '1rem' }}>
+              Interested in discussing senior full-stack engineering roles,
+              AI-accelerated application delivery, or enterprise system
+              modernization? Reach out directly or send a note here.
+            </p>
 
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className="mt-10 flex flex-col gap-6 font-poppins">
-          <label className="flex flex-col">
-            <span className="text-timberWolf font-medium mb-4">Your Name</span>
-            <input
-              type="text"
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              placeholder="What's your name?"
-              className="bg-eerieBlack py-4 px-6
-              placeholder:text-taupe
-              text-timberWolf rounded-lg outline-none
-              border-none font-medium"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className="text-timberWolf font-medium mb-4">Your Email</span>
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="What's your email?"
-              className="bg-eerieBlack py-4 px-6
-              placeholder:text-taupe
-              text-timberWolf rounded-lg outline-none
-              border-none font-medium"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className="text-timberWolf font-medium mb-4">
-              Your Message
-            </span>
-            <textarea
-              rows="7"
-              name="message"
-              value={form.message}
-              onChange={handleChange}
-              placeholder="What's your message?"
-              className="bg-eerieBlack py-4 px-6
-              placeholder:text-taupe
-              text-timberWolf rounded-lg outline-none
-              border-none font-medium resize-none"
-            />
-          </label>
+            <div className="contact__links">
+              {directLinks.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noreferrer' : undefined}
+                    className="contact__link-row"
+                  >
+                    <span className="contact__link-left">
+                      <Icon size={18} />
+                      <span>
+                        <span className="contact__link-label">{item.label}</span>
+                        <span className="contact__link-value">{item.value}</span>
+                      </span>
+                    </span>
+                    <ArrowUpRight size={17} />
+                  </a>
+                );
+              })}
+            </div>
+          </motion.div>
 
-          <button
-            type="submit"
-            className="live-demo flex justify-center sm:gap-4 
-            gap-3 sm:text-[20px] text-[16px] text-timberWolf 
-            font-bold font-beckman items-center py-5
-            whitespace-nowrap sm:w-[130px] sm:h-[50px] 
-            w-[100px] h-[45px] rounded-[10px] bg-night 
-            hover:bg-battleGray hover:text-eerieBlack 
-            transition duration-[0.2s] ease-in-out"
-            onMouseOver={() => {
-              document
-                .querySelector('.contact-btn')
-                .setAttribute('src', sendHover);
-            }}
-            onMouseOut={() => {
-              document.querySelector('.contact-btn').setAttribute('src', send);
-            }}>
-            {loading ? 'Sending' : 'Send'}
-            <img
-              src={send}
-              alt="send"
-              className="contact-btn sm:w-[26px] sm:h-[26px] 
-              w-[23px] h-[23px] object-contain"
-            />
-          </button>
-        </form>
-      </motion.div>
-    </div>
+          <motion.form
+            id="contact-form"
+            className="contact-form"
+            onSubmit={handleSubmit}
+            noValidate
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+          >
+            <div className="form-field">
+              <label htmlFor="contact-name" className="form-label">
+                Your Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                value={form.name}
+                onChange={handleChange}
+                placeholder="Alex Wong"
+                className="form-input"
+                required
+              />
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="contact-email" className="form-label">
+                Your Email
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="alex@company.com"
+                className="form-input"
+                required
+              />
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="contact-message" className="form-label">
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                value={form.message}
+                onChange={handleChange}
+                placeholder="Tell me about your team, role, or software project..."
+                className="form-textarea"
+                required
+              />
+            </div>
+
+            {status.type !== 'idle' && (
+              <div
+                role="status"
+                className={`form-status ${
+                  status.type === 'success'
+                    ? 'form-status--success'
+                    : 'form-status--error'
+                }`}
+              >
+                {status.type === 'success' ? (
+                  <CheckCircle2 size={17} />
+                ) : (
+                  <AlertCircle size={17} />
+                )}
+                <span>{status.message}</span>
+              </div>
+            )}
+
+            <div>
+              <button
+                type="submit"
+                id="contact-submit-btn"
+                className="btn btn-primary"
+                disabled={loading}
+              >
+                <Send size={16} />
+                {loading ? 'Sending Message...' : 'Send Message'}
+              </button>
+            </div>
+          </motion.form>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div className="container footer__inner">
+          <span>
+            © {new Date().getFullYear()} {profile.name} · Engineered with React,
+            Vite &amp; AI-Assisted Workflows
+          </span>
+          <a href="#top" className="footer__top-btn">
+            Back to top
+            <ArrowUp size={15} />
+          </a>
+        </div>
+      </footer>
+    </>
   );
 };
 
-export default SectionWrapper(Contact, 'contact');
+export default Contact;
