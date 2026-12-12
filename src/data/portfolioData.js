@@ -8,7 +8,7 @@ import {
   hkt,
   manulife,
   kn,
-} from '../assets';
+} from '../assets/index.js';
 
 export const profile = {
   name: 'Kenny Chan',
