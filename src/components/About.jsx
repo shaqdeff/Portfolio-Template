@@ -1,57 +1,55 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { styles } from '../styles';
-import { aboutParagraphs, services } from '../constants';
-import { fadeIn, textVariant } from '../utils/motion';
-import { SectionWrapper } from '../hoc';
-
-const ServiceCard = ({ index, title, icon }) => {
-  return (
-    <motion.div
-      variants={fadeIn('right', 'spring', 0.5 * index, 0.75)}
-      className="xs:w-[250px] w-full card-gradient p-[1px] rounded-[20px] shadow-card">
-      <div
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className="bg-jetLight rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col">
-        <img src={icon} alt={title} className="w-16 h-16 object-contain" />
-        <h3 className="text-taupe text-[18px] font-bold text-center">
-          {title}
-        </h3>
-      </div>
-    </motion.div>
-  );
-};
+import { aboutStory } from '../data/portfolioData';
 
 const About = () => {
   return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>About Kenny.</h2>
-      </motion.div>
+    <section id="about" className="section surface-light">
+      <div className="container">
+        <div className="about__grid">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="eyebrow">{aboutStory.eyebrow}</span>
+            <h2 className="section-heading">{aboutStory.heading}</h2>
+          </motion.div>
 
-      {aboutParagraphs.map((paragraph, index) => (
-        (
-          <motion.p
-            variants={fadeIn('', '', 0.1, 1)}
-            key={index}
-            className={`mt-8 ${styles.gray} text-[18px] max-w-6xl leading-[30px]`}>
-            {paragraph}
-          </motion.p>
-        )))
-      }
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+          >
+            <p className="about__lead">{aboutStory.lead}</p>
+            <div className="about__body">
+              {aboutStory.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          </motion.div>
+        </div>
 
-      <div className="mt-20 flex flex-wrap gap-10">
-        {services.map((service, index) => (
-          <ServiceCard key={service.title} index={index} {...service} />
-        ))}
+        <div className="pillars">
+          {aboutStory.pillars.map((pillar, index) => (
+            <motion.article
+              key={pillar.number}
+              className="pillar"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+            >
+              <span className="pillar__num">{pillar.number}</span>
+              <h3 className="pillar__title">{pillar.title}</h3>
+              <p className="pillar__desc">{pillar.description}</p>
+            </motion.article>
+          ))}
+        </div>
       </div>
-    </>
+    </section>
   );
 };
 
-export default SectionWrapper(About, 'about');
+export default About;

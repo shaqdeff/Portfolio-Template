@@ -1,134 +1,121 @@
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from 'react-vertical-timeline-component';
 import { motion } from 'framer-motion';
-import 'react-vertical-timeline-component/style.min.css';
-import { styles } from '../styles';
-import { experiences } from '../constants';
-import { SectionWrapper } from '../hoc';
-import { download, downloadHover, resume, mycv } from '../assets';
-import { textVariant } from '../utils/motion';
-
-const ExperienceCard = ({ experience }) => (
-  <VerticalTimelineElement
-    contentStyle={{
-      background: '#eaeaec',
-      color: '#292929',
-      boxShadow:
-        'rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px',
-    }}
-    contentArrowStyle={{
-      borderRight: '7px solid  #232631',
-    }}
-    date={
-      <div>
-        <h3 className={`${styles.green} text-[18px] font-bold font-beckman`}>
-          {experience.date}
-        </h3>
-      </div>
-    }
-    iconStyle={{ background: experience.iconBg }}
-    icon={
-      <div className="flex justify-center items-center w-full h-full">
-        <img
-          src={experience.icon}
-          alt={experience.company_name}
-          className="w-[60%] h-[60%] object-contain"
-        />
-      </div>
-    }>
-    <div>
-      <h3 className="text-jetLight text-[24px] font-bold font-beckman tracking-[2px]">
-        {experience.title}
-      </h3>
-      <p
-        className="text-taupe text-[22px] font-semibold font-overcameBold tracking-[1px]"
-        style={{ margin: 0 }}>
-        {experience.company_name}
-      </p>
-    </div>
-  </VerticalTimelineElement>
-);
+import { Download } from 'lucide-react';
+import {
+  education,
+  earlierRoles,
+  experiences,
+  profile,
+} from '../data/portfolioData';
 
 const Experience = () => {
   return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} sm:pl-16 pl-[2rem]`}>
-          Where i worked at
-        </p>
-        <h2 className={`${styles.sectionHeadText} sm:pl-16 pl-[2rem]`}>
-          Work Experiences.
-        </h2>
-      </motion.div>
+    <section id="experience" className="section surface-light">
+      <div className="container">
+        <div className="exp__top">
+          <div>
+            <span className="eyebrow">05 / Career Track</span>
+            <h2 className="section-heading">
+              14+ years across Healthcare, FinTech, Insurance &amp; Logistics.
+            </h2>
+          </div>
 
-      <div className="mt-20 flex flex-col">
-        <VerticalTimeline className="vertical-timeline-custom-line">
-          {experiences.map((experience, index) => (
-            <ExperienceCard key={index} experience={experience} />
-          ))}
-        <VerticalTimelineElement
-            contentStyle={{
-              background: '#eaeaec',
-              color: '#292929',
-              boxShadow:
-                'rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-            contentArrowStyle={{
-              borderRight: '7px solid  #232631',
-            }}
-            iconStyle={{ background: '#333333' }}
-            icon={
-              <div className="flex justify-center items-center w-full h-full">
-                <img
-                  src={resume}
-                  alt="cv"
-                  className="w-[45%] h-[45%] object-contain"
-                />
+          <a
+            href={profile.cvUrl}
+            id="experience-download-cv"
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-secondary-light"
+          >
+            <Download size={16} />
+            Download Full CV (PDF)
+          </a>
+        </div>
+
+        <div className="timeline">
+          {experiences.map((role, index) => (
+            <motion.article
+              key={role.id}
+              className="timeline-item"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: index * 0.04 }}
+            >
+              <div className="timeline-item__left">
+                <span className="timeline-item__period">{role.period}</span>
+                <div className="timeline-item__logo-wrap">
+                  <img
+                    src={role.logo}
+                    alt={`${role.company} logo`}
+                    loading="lazy"
+                  />
+                </div>
               </div>
-            }>
-            <button
-              className="live-demo flex justify-center 
-              sm:text-[18px] text-[14px] text-timberWolf 
-              font-bold font-beckman items-center py-5 pr-3 
-              whitespace-nowrap gap-1 sm:w-[230px] sm:h-[58px] 
-              w-[230px] h-[46px] rounded-[10px] bg-jetLight 
-              sm:mt-[22px] mt-[16px] hover:bg-battleGray 
-              hover:text-eerieBlack transition duration-[0.2s] 
-              ease-in-out"
-              onClick={() =>
-                window.open(
-                  mycv, //paste the link to your resume here
-                  '_blank'
-                )
-              }
-              onMouseOver={() => {
-                document
-                  .querySelector('.download-btn')
-                  .setAttribute('src', downloadHover);
-              }}
-              onMouseOut={() => {
-                document
-                  .querySelector('.download-btn')
-                  .setAttribute('src', download);
-              }}>
-              Download My CV
-              <img
-                src={download}
-                alt="download"
-                className="download-btn sm:w-[26px] sm:h-[26px] 
-                w-[23px] h-[23px] object-contain"
-              />
-            </button>
-          </VerticalTimelineElement>
-        </VerticalTimeline>
+
+              <div>
+                <div className="timeline-item__header">
+                  <h3 className="timeline-item__role">{role.title}</h3>
+                  <span className="timeline-item__company">{role.company}</span>
+                </div>
+
+                <p className="timeline-item__summary">{role.summary}</p>
+
+                <ul className="timeline-item__bullets">
+                  {role.highlights.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+
+                <div className="tag-list">
+                  {role.skills.map((skill) => (
+                    <span className="tag" key={skill}>
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        <div className="ledger-grid">
+          <div>
+            <h3 className="ledger-heading">
+              Earlier Engineering Foundations (2011 – 2016)
+            </h3>
+            <div className="ledger-list">
+              {earlierRoles.map((item) => (
+                <div className="ledger-row" key={item.company}>
+                  <span className="ledger-row__period">{item.period}</span>
+                  <div>
+                    <div className="ledger-row__title">
+                      {item.title} · {item.company}
+                    </div>
+                    <div className="ledger-row__sub">{item.focus}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="ledger-heading">Education</h3>
+            <div className="ledger-list">
+              {education.map((item) => (
+                <div className="ledger-row" key={item.degree}>
+                  <span className="ledger-row__period">{item.period}</span>
+                  <div>
+                    <div className="ledger-row__title">{item.degree}</div>
+                    <div className="ledger-row__sub">{item.institution}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
-    </>
+    </section>
   );
 };
 
-export default SectionWrapper(Experience, 'works');
+export default Experience;

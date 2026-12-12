@@ -1,49 +1,76 @@
-import { BrowserRouter } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
 import {
   About,
+  AiEngineering,
+  AskKennyDrawer,
   Contact,
   Experience,
   Hero,
   Navbar,
-  Tech,
   Projects,
+  Tech,
 } from './components';
 
 const App = () => {
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showFloatingFab, setShowFloatingFab] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowFloatingFab(window.scrollY > 440);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const fabVisible = showFloatingFab && !assistantOpen && !mobileMenuOpen;
+
   return (
-    <BrowserRouter>
-      <div className="relative z-0">
-        <div>
-          <Navbar />
-          <Hero />
-        </div>
+    <div>
+      <Navbar
+        onOpenAssistant={() => setAssistantOpen(true)}
+        onMobileMenuChange={setMobileMenuOpen}
+      />
 
-        <div className="bg-about bg-cover bg-center bg-no-repeat">
-          <About />
-        </div>
+      <main>
+        <Hero onOpenAssistant={() => setAssistantOpen(true)} />
+        <About />
+        <AiEngineering onOpenAssistant={() => setAssistantOpen(true)} />
+        <Projects />
+        <Tech />
+        <Experience />
+        <Contact />
+      </main>
 
-        <div className="bg-tech bg-cover bg-center bg-no-repeat pb-10">
-          <Tech />
-        </div>
+      <AnimatePresence>
+        {fabVisible && (
+          <motion.button
+            type="button"
+            id="floating-ask-ai-btn"
+            className="assistant-fab"
+            onClick={() => setAssistantOpen(true)}
+            aria-label="Ask AI about Kenny"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.2 }}
+          >
+            <Sparkles size={17} className="assistant-fab__icon" />
+            <span>Ask AI about Kenny</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
 
-        <div className="pb-10">
-          <Projects />
-        </div>
-        
-        <div
-          className="bg-experience bg-cover bg-center bg-no-repeat 
-            rounded-tl-[150px] rounded-br-[150px]">
-          <div
-            className="bg-experienceLight bg-cover bg-center 
-            bg-no-repeat rounded-tl-[150px] rounded-br-[130px]">
-            <Experience />
-          </div>
-        </div>
-        <div className="pb-10">
-          <Contact />
-        </div>
-      </div>
-    </BrowserRouter>
+      <AskKennyDrawer
+        isOpen={assistantOpen}
+        onClose={() => setAssistantOpen(false)}
+      />
+    </div>
   );
 };
 

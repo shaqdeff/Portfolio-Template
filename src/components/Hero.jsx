@@ -1,112 +1,114 @@
 import { motion } from 'framer-motion';
-import Typed from 'typed.js';
-import { styles } from '../styles';
-import { bwmap, worldmap } from '../assets';
-import { useEffect, useRef } from 'react';
+import {
+  ArrowDownRight,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  Sparkles,
+} from 'lucide-react';
+import { profile } from '../data/portfolioData';
 
-const Hero = () => {
-
-  // Create reference to store the DOM element containing the animation
-  const el = useRef(null);
-  useEffect(() => {
-    const typed = new Typed(el.current, {
-      strings: ['a full-stack software engineer', 'a project manager', 'a big football fan', 'an aviation fan'],
-      typeSpeed: 40,
-      loop: true,
-    });
-
-    return () => {
-      // Destroy Typed instance during cleanup to stop animation
-      typed.destroy();
-    };
-  }, []);
-
+const Hero = ({ onOpenAssistant }) => {
   return (
-    <>
-      <div className="absolute top-0 left-0 z-0 h-[100vh] w-screen">
-        <img
-          src={bwmap}
-          alt="world map"
-          className="w-full h-full sm:block hidden object-cover"
-        />
-      </div>
-      <div className="absolute top-0 left-0 z-0 h-[100vh] w-screen">
-        <img
-          src={worldmap}
-          alt="world map"
-          className="w-full h-full sm:hidden block object-cover"
-        />
-      </div>
-      <section
-        className="relative flex sm:flex-row flex-col w-full h-screen mx-auto 
-        sm:bg-hero bg-hero-mobile overflow-hidden">
-        <div
-          className={`absolute inset-0 sm:top-[250px] top-[150px] 
-          lg:top-[150px] xl:top-[250px] ${styles.paddingX} 
-          max-w-7xl mx-auto flex flex-row items-start
-          justify-between gap-3`}>
-          <div className="flex flex-col justify-center items-center mt-5 ml-3">
-            <div className="w-5 h-5 rounded-full bg-[#0a0a0a] sm:hidden" />
-            <div className="w-1 sm:h-80 h-40 bw-gradient sm:hidden" />
+    <section id="top" className="hero surface-dark">
+      <div className="container hero__grid">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="hero__eyebrow">{profile.role}</p>
+
+          <h1 className="hero__title">{profile.tagline}</h1>
+
+          <p className="hero__subtitle">{profile.summary}</p>
+
+          <div className="hero__cta-row">
+            <a
+              href="#projects"
+              id="hero-view-projects"
+              className="btn btn-primary"
+            >
+              Explore Case Studies
+              <ArrowDownRight size={17} />
+            </a>
+
+            <button
+              type="button"
+              id="hero-ask-ai"
+              className="btn btn-secondary-dark"
+              onClick={onOpenAssistant}
+            >
+              <Sparkles size={16} />
+              Ask AI About Kenny
+            </button>
+
+            <a
+              href={profile.cvUrl}
+              id="hero-download-cv"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-ghost-dark"
+            >
+              <Download size={16} />
+              Download CV
+            </a>
           </div>
 
-          <div>
-            <h1
-              className={`${styles.heroHeadText} text-eerieBlack font-poppins uppercase`}>
-              Hello, My name is{' '}
-              <span
-                className="text-battleGray sm:text-[90px] text-[50px] font-mova
-                font-extrabold uppercase">
-                KennyChan
-              </span>
-            </h1>
-            
-            <p className={`${styles.heroSubText} mt-4 text-battleGray`}>
-              <div>I'm{' '}<span className={`${styles.green}`} ref={el} /></div>
-            </p>
+          <div className="hero__social-row">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              className="hero__social-link"
+            >
+              <Github size={16} />
+              github.com/ph-kenny-chan
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="hero__social-link"
+            >
+              <Linkedin size={16} />
+              linkedin.com/in/kennychanph
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="hero__social-link"
+            >
+              <Mail size={16} />
+              {profile.email}
+            </a>
           </div>
-          <div
-            className="w-screen flex flex-col items-start 
-            justify-center sm:-ml-[3rem] xxs:mt-4"></div>
+        </motion.div>
 
-          <div></div>
-        </div>
+        <motion.aside
+          className="dossier"
+          aria-label="Engineering career snapshot"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="dossier__header">
+            <span>Engineer Dossier</span>
+            <span className="dossier__status">HK · Full-Stack &amp; AI</span>
+          </div>
 
-        <div
-          className="absolute xs:bottom-10 bottom-32 w-full 
-          flex justify-center items-center">
-          <a href="#about">
-            <div
-              className="w-[35px] h-[64px] rounded-3xl border-4 
-            border-french border-dim flex
-            justify-center items-start p-2">
-              <motion.div
-                animate={{
-                  y: [0, 24, 0],
-                }}
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  repeatType: 'loop',
-                }}
-                className="w-3 h-3 rounded-full bg-taupe mb-1"
-              />
-            </div>
-          </a>
-        </div>
-
-        {/* Your image comes here. Feel free to remove image if you don't plan to have one.
-        <div>
-          <img
-            className="absolute bottom-0 ml-[50vw] 
-            lg:ml-[75vw] md:ml-[60vw] xmd:ml-[60vw] 2xl:ml-[83vw]
-            sm:h-[90vh] md:h-[70vh] xl:h-[80vh]"
-            src={shaq}
-            alt="shaquille"
-          />
-        </div> */}
-      </section>
-    </>
+          <div className="dossier__list">
+            {profile.highlights.map((item) => (
+              <div className="dossier__item" key={item.label}>
+                <span className="dossier__label">{item.label}</span>
+                <span className="dossier__value">{item.value}</span>
+                <span className="dossier__detail">{item.detail}</span>
+              </div>
+            ))}
+          </div>
+        </motion.aside>
+      </div>
+    </section>
   );
 };
 

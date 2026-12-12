@@ -1,82 +1,43 @@
-# Developer Portfolio
+# Kenny Chan — Developer Portfolio
 
-A stylish and customizable portfolio template for developers to showcase their skills, projects, and experiences.
+Personal portfolio of **Kenny Chan**, Full-Stack Software Engineer & Senior Application Analyst.
 
-## Overview
-This portfolio template is designed using modern web technologies and tools, enabling developers to present their work professionally. Feel free to use it, modify it, and make it your own. 
+Rewritten from a legacy forked template into a bespoke, lightweight static SPA demonstrating **AI-assisted software engineering**, enterprise full-stack architecture, and clean static container deployment.
 
-Projects and experiences showcased in this portfolio reflect personal efforts and creativity. Kindly avoid misrepresenting them as your own.
+## Highlights
 
-This project was initially **forked from [Shaq's Portfolio Template](https://github.com/shaqdeff/Portfolio-Template).** Full credit to the original author for creating the foundation.
+- **Editorial Dark & Warm Neutral Design System**: Built with pure Vanilla CSS custom properties—zero Tailwind or WebGL bloat.
+- **AI-Driven Engineering Showcase**: Interactive 5-stage AI-assisted SDLC workflow (Spec & Architecture → Context & System Design → Agentic Implementation → QA & Verification → CI/CD) plus a transparent breakdown of how this portfolio was rebuilt.
+- **Client-Side "Ask About Kenny" Assistant**: Grounded Q&A drawer powered by a deterministic local knowledge engine synced with `CV_Kenny_Chan.pdf`—100% static with zero backend servers or API keys.
+- **Filterable Case Studies & Career Track**: Detailed breakdowns for Pocket Trader (10+ country PSP integration & 4-month web revamp), HKT Flexi, and Quality HealthCare TPA backoffice & reporting systems.
+- **Zero-Change Static Deployment**: Builds cleanly to `dist/` for the existing `Dockerfile` + GitHub Actions → GHCR → Portainer pipeline.
 
-## Features
-- **Built With:**
-  - React.js
-  - Three.js
-  - Framer Motion
-  - TailwindCSS
+## Tech Stack
 
-- **Key Functionalities:**
-  - Interactive animations powered by Framer Motion and Three.js.
-  - Mobile-responsive design optimized with TailwindCSS.
-  - Easy deployment for showcasing your projects.
-
-## Live Demo
-
-Check out the live demo of this portfolio [here](https://shaq-portfolio.netlify.app/).
+- **Framework**: React 18 + Vite 5
+- **Animation & Icons**: Framer Motion + Lucide React
+- **Styling**: Pure Vanilla CSS (`src/index.css`)
+- **Contact Form**: EmailJS (`@emailjs/browser`)
+- **Deployment**: Docker (`http-server dist`) + GitHub Actions + Portainer
 
 ## Getting Started
 
-Follow these steps to set up and customize the portfolio:
-
-### Prerequisites
-- Node.js (`16.0.0` or higher)
-- npm (`9.0.0` or higher)
-
-### Setup
-Clone the repository, or download the ZIP file:
-```bash
-git clone https://github.com/ph-kenny-chan/developer-portfolio.git
-cd developer-portfolio
-```
-
-Open the project in [Visual Studio Code](https://code.visualstudio.com/download):
-```bash
-code .
-```
-
-### Installation
-Install project dependencies using:
 ```bash
 npm install
-```
-
-### Usage
-Run the development server locally:
-```bash
 npm run dev
 ```
-Access the portfolio at `http://localhost:5173/`.
 
-### Build
-For production, generate a build:
+### Build & Lint
+
 ```bash
+npm run lint
 npm run build
-```
-
-To preview the production build locally:
-```bash
 npm run preview
 ```
 
-## License
-This project is currently licensed under the [MIT License](https://github.com/shaqdeff/Portfolio-Template/blob/90213d4887074d1d29434f706afad3d12fa33f5f/MIT.md).
+## Author
 
-## Feedback & Contributions
-Feedback and contributions are welcome! Please feel free to submit an issue or create a pull request to enhance this project.
-
-## Authors
-
-👤 **Kenny Chan**
-
+**Kenny Chan**
+- Website: [kennyphchan.me](https://kennyphchan.me)
 - GitHub: [@ph-kenny-chan](https://github.com/ph-kenny-chan)
+- LinkedIn: [linkedin.com/in/kennychanph](https://www.linkedin.com/in/kennychanph)
